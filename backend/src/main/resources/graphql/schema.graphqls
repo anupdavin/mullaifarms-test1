@@ -1,0 +1,143 @@
+type Query {
+    health: HealthResponse!
+    puppies: [Puppy!]!
+    puppy(id: ID!): Puppy
+    me: User
+    inquiries: [Inquiry!]!
+    inquiry(id: ID!): Inquiry
+    reviews: [Review!]!
+    reviewsByPuppy(puppyId: ID!): [Review!]!
+}
+
+type Mutation {
+    # Auth
+    register(input: RegisterInput!): AuthResponse!
+    login(input: LoginInput!): AuthResponse!
+    
+    # Puppy Management
+    createPuppy(input: PuppyInput!): Puppy!
+    updatePuppy(id: ID!, input: PuppyInput!): Puppy!
+    deletePuppy(id: ID!): Boolean!
+    
+    # Chatbot
+    chat(message: String!): ChatResponse!
+    
+    # Inquiry
+    createInquiry(input: InquiryInput!): Inquiry!
+    
+    # Review
+    createReview(input: ReviewInput!): Review!
+}
+
+type HealthResponse {
+    status: String!
+    message: String!
+}
+
+type AuthResponse {
+    token: String!
+    user: User!
+}
+
+type User {
+    id: ID!
+    email: String!
+    name: String!
+    role: String!
+    createdAt: String
+    updatedAt: String
+    createdBy: String
+    updatedBy: String
+    version: Int
+}
+
+type Puppy {
+    id: ID!
+    name: String!
+    breed: String!
+    age: Int!
+    price: Float!
+    description: String!
+    imageUrl: String
+    videoUrl: String
+    backgroundImageUrl: String
+    available: Boolean!
+    createdAt: String
+    updatedAt: String
+    createdBy: String
+    updatedBy: String
+    version: Int
+}
+
+type Inquiry {
+    id: ID!
+    puppyId: ID!
+    name: String!
+    email: String!
+    phone: String
+    message: String!
+    status: String!
+    createdAt: String!
+    updatedAt: String
+    createdBy: String
+    updatedBy: String
+    version: Int
+    whatsappUrl: String
+}
+
+type ChatResponse {
+    response: String!
+}
+
+input RegisterInput {
+    email: String!
+    password: String!
+    name: String!
+}
+
+input LoginInput {
+    email: String!
+    password: String!
+}
+
+input PuppyInput {
+    name: String!
+    breed: String!
+    age: Int!
+    price: Float!
+    description: String!
+    imageUrl: String
+    videoUrl: String
+    backgroundImageUrl: String
+    available: Boolean = true
+}
+
+type Review {
+    id: ID!
+    puppyId: ID
+    customerName: String!
+    customerEmail: String
+    rating: Int!
+    comment: String!
+    imageUrl: String
+    verified: Boolean!
+    createdAt: String!
+    updatedAt: String
+}
+
+input ReviewInput {
+    puppyId: ID
+    customerName: String!
+    customerEmail: String
+    rating: Int!
+    comment: String!
+    imageUrl: String
+}
+
+input InquiryInput {
+    puppyId: ID!
+    name: String!
+    email: String!
+    phone: String
+    message: String!
+}

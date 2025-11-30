@@ -1,0 +1,19 @@
+{
+    "name": "MullaiFarm",
+    "short_name": "MullaiFarm",
+    "icons": [
+        {
+            "src": "/logo.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/logo.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ],
+    "theme_color": "#8B7355",
+    "background_color": "#ffffff",
+    "display": "standalone"
+}

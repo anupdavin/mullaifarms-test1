@@ -15,43 +15,47 @@ import java.util.UUID;
 @Service
 @Slf4j
 public class ImageService {
-    
+
     @Value("${app.storage.local-path:./uploads}")
     private String uploadPath;
-    
+
     public String uploadImage(MultipartFile file) throws IOException {
         if (file.isEmpty()) {
             throw new IllegalArgumentException("File is empty");
         }
-        
+
         // Create upload directory if it doesn't exist
         Path uploadDir = Paths.get(uploadPath);
         if (!Files.exists(uploadDir)) {
             Files.createDirectories(uploadDir);
         }
-        
-        // Generate unique filename
+
+        // Generate unique filename with proper extension
         String originalFilename = file.getOriginalFilename();
-        String extension = originalFilename != null && originalFilename.contains(".") 
-            ? originalFilename.substring(originalFilename.lastIndexOf(".")) 
-            : "";
+        String extension = "";
+        if (originalFilename != null && originalFilename.contains(".")) {
+            extension = originalFilename.substring(originalFilename.lastIndexOf(".")).toLowerCase();
+        }
+
+        // Always use UUID to avoid filename issues (spaces, special chars, etc.)
         String filename = UUID.randomUUID().toString() + extension;
-        
+
         // Save file
         Path filePath = uploadDir.resolve(filename);
         Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
-        
-        log.info("📸 Image uploaded: {}", filename);
-        
+
+        boolean isVideo = file.getContentType() != null && file.getContentType().startsWith("video/");
+        log.info("{} File uploaded: {} (original: {})", isVideo ? "🎥" : "📸", filename, originalFilename);
+
         // Return URL path (relative to server)
         return "/uploads/" + filename;
     }
-    
+
     public void deleteImage(String imageUrl) {
         if (imageUrl == null || imageUrl.isEmpty()) {
             return;
         }
-        
+
         try {
             String filename = imageUrl.substring(imageUrl.lastIndexOf("/") + 1);
             Path filePath = Paths.get(uploadPath, filename);
@@ -62,4 +66,3 @@ public class ImageService {
         }
     }
 }
-

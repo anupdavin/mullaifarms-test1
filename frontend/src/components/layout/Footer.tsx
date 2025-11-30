@@ -9,7 +9,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-gray-900 text-white mt-20 border-t-4 border-warm-500">
+    <footer className="bg-gray-900 dark:bg-warm-900 text-white mt-20 border-t-4 border-warm-500 dark:border-warm-700">
       <div className="max-w-7xl mx-auto px-4 py-16">
         {/* 4 Column Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-8">
@@ -160,7 +160,7 @@ export const Footer: React.FC = () => {
               © 2025 MullaiFarm™. All rights reserved. | Verified Ethical Breeder
             </p>
             <div className="flex gap-6 items-center">
-              <select className="bg-gray-800 text-white rounded px-3 py-2 text-sm border border-gray-700 focus:outline-none focus:border-warm-400">
+              <select className="bg-gray-800 dark:bg-warm-800 text-white rounded px-3 py-2 text-sm border border-gray-700 dark:border-warm-700 focus:outline-none focus:border-warm-400 dark:focus:border-warm-500">
                 <option>English</option>
                 <option>中文</option>
                 <option>தமிழ்</option>

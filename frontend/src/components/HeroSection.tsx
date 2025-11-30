@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { FaChevronDown, FaHeart, FaShieldAlt, FaCheckCircle } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
@@ -7,15 +7,6 @@ import { FloatingDogs } from './animations/FloatingDogs';
 
 export const HeroSection: React.FC = () => {
   const navigate = useNavigate();
-  const [liveViews, setLiveViews] = useState(73);
-
-  // Simulate live activity
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLiveViews(prev => prev + Math.floor(Math.random() * 3) - 1);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -38,13 +29,13 @@ export const HeroSection: React.FC = () => {
   };
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-b from-warm-50 via-white to-warm-50 min-h-[85vh] flex items-center justify-center border-b-2 border-warm-200">
+    <div className="relative overflow-hidden bg-gradient-to-b from-warm-50 dark:from-warm-900 via-white dark:via-warm-900 to-warm-50 dark:to-warm-900 min-h-[85vh] flex items-center justify-center border-b-2 border-warm-200 dark:border-warm-700">
       {/* Animated Floating Dogs */}
       <FloatingDogs count={8} />
-      
+
       {/* Background Dog Images with Animation */}
       <div className="absolute inset-0 opacity-10">
-        <motion.div 
+        <motion.div
           className="absolute top-10 left-10 w-64 h-64 rounded-full overflow-hidden border-4 border-warm-200"
           animate={{
             y: [0, -20, 0],
@@ -56,13 +47,13 @@ export const HeroSection: React.FC = () => {
             ease: 'easeInOut',
           }}
         >
-          <img 
-            src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop" 
-            alt="Dog background" 
+          <img
+            src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop"
+            alt="Dog background"
             className="w-full h-full object-cover"
           />
         </motion.div>
-        <motion.div 
+        <motion.div
           className="absolute bottom-20 right-20 w-80 h-80 rounded-full overflow-hidden border-4 border-warm-200"
           animate={{
             y: [0, 15, 0],
@@ -75,13 +66,13 @@ export const HeroSection: React.FC = () => {
             delay: 0.5,
           }}
         >
-          <img 
-            src="https://images.unsplash.com/photo-1633722715465-d50c5c25159b?w=400&h=400&fit=crop" 
-            alt="Dog background" 
+          <img
+            src="https://images.unsplash.com/photo-1633722715465-d50c5c25159b?w=400&h=400&fit=crop"
+            alt="Dog background"
             className="w-full h-full object-cover"
           />
         </motion.div>
-        <motion.div 
+        <motion.div
           className="absolute top-1/2 left-1/4 w-48 h-48 rounded-full overflow-hidden border-4 border-warm-200 transform -translate-y-1/2"
           animate={{
             y: [0, -10, 0],
@@ -94,9 +85,9 @@ export const HeroSection: React.FC = () => {
             delay: 1,
           }}
         >
-          <img 
-            src="https://images.unsplash.com/photo-1551717743-49959800b1f6?w=400&h=400&fit=crop" 
-            alt="Dog background" 
+          <img
+            src="https://images.unsplash.com/photo-1551717743-49959800b1f6?w=400&h=400&fit=crop"
+            alt="Dog background"
             className="w-full h-full object-cover"
           />
         </motion.div>
@@ -156,21 +147,10 @@ export const HeroSection: React.FC = () => {
         initial="hidden"
         animate="visible"
       >
-        {/* Live Activity Badge */}
-        <motion.div
-          variants={itemVariants}
-          className="inline-flex items-center gap-2 bg-white border-2 border-warm-200 px-5 py-2.5 rounded-full mb-8 shadow-sm"
-        >
-          <span className="inline-block w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse" />
-          <span className="text-warm-700 text-sm font-medium">
-            {liveViews} people browsing now
-          </span>
-        </motion.div>
-
         {/* Main Title */}
         <motion.h1
           variants={itemVariants}
-          className="text-5xl md:text-7xl font-bold text-warm-800 mb-6 leading-tight"
+          className="text-5xl md:text-7xl font-bold text-warm-800 dark:text-warm-100 mb-6 leading-tight"
         >
           <span className="block mb-2">Creating Bonds</span>
           <span className="relative inline-block">
@@ -187,9 +167,9 @@ export const HeroSection: React.FC = () => {
         {/* Subtitle */}
         <motion.p
           variants={itemVariants}
-          className="text-xl md:text-2xl text-warm-600 mb-12 max-w-3xl mx-auto font-light"
+          className="text-xl md:text-2xl text-warm-600 dark:text-warm-300 mb-12 max-w-3xl mx-auto font-light"
         >
-          Ethically Bred & Raised With Love
+          Bringing Joy to Families Across India · Ethically Bred & Raised With Love
         </motion.p>
 
         {/* Trust Badges */}
@@ -198,9 +178,9 @@ export const HeroSection: React.FC = () => {
           className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 max-w-4xl mx-auto"
         >
           {[
-            { icon: <FaShieldAlt className="w-6 h-6" />, label: 'Health Checks', value: 'Certified' },
+            { icon: <FaShieldAlt className="w-6 h-6" />, label: 'KCI Registered', value: 'Certified' },
             { icon: <FaCheckCircle className="w-6 h-6" />, label: 'Ethically Bred', value: 'Verified' },
-            { icon: '⭐', label: '4.8 Rating', value: '2.3K reviews' },
+            { icon: '⭐', label: '4.8 Rating', value: 'Pan-India' },
             { icon: '💚', label: '500+ Happy', value: 'Families' },
           ].map((badge, i) => (
             <motion.div
@@ -217,14 +197,14 @@ export const HeroSection: React.FC = () => {
                   ease: 'easeInOut',
                 },
               }}
-              className="bg-white border-2 border-warm-200 rounded-lg p-4 shadow-sm hover:shadow-xl transition-all cursor-pointer relative overflow-hidden group"
+              className="bg-white dark:bg-warm-800 border-2 border-warm-200 dark:border-warm-700 rounded-lg p-4 shadow-sm hover:shadow-xl transition-all cursor-pointer relative overflow-hidden group"
             >
               {/* Shimmer effect */}
               <motion.div
                 className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full"
                 transition={{ duration: 0.6 }}
               />
-              <div className="text-warm-700 mb-2 flex justify-center relative z-10">
+              <div className="text-warm-700 dark:text-warm-200 mb-2 flex justify-center relative z-10">
                 <motion.div
                   animate={{
                     rotate: [0, 10, -10, 0],
@@ -239,8 +219,8 @@ export const HeroSection: React.FC = () => {
                   {badge.icon}
                 </motion.div>
               </div>
-              <div className="text-sm font-semibold text-warm-800 relative z-10">{badge.label}</div>
-              <div className="text-xs text-warm-600 mt-1 relative z-10">{badge.value}</div>
+              <div className="text-sm font-semibold text-warm-800 dark:text-warm-100 relative z-10">{badge.label}</div>
+              <div className="text-xs text-warm-600 dark:text-warm-300 mt-1 relative z-10">{badge.value}</div>
             </motion.div>
           ))}
         </motion.div>
@@ -256,7 +236,7 @@ export const HeroSection: React.FC = () => {
             onClick={() => {
               document.getElementById('puppies-section')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="px-8 py-4 bg-warm-800 text-white font-semibold rounded-lg border-2 border-warm-800 hover:bg-warm-700 transition-all shadow-lg hover:shadow-xl"
+            className="px-8 py-4 bg-warm-800 dark:bg-warm-700 text-white font-semibold rounded-lg border-2 border-warm-800 dark:border-warm-700 hover:bg-warm-700 dark:hover:bg-warm-600 transition-all shadow-lg hover:shadow-xl"
           >
             Browse Available Puppies
           </motion.button>
@@ -264,7 +244,7 @@ export const HeroSection: React.FC = () => {
           <motion.button
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-4 bg-white text-warm-800 font-semibold rounded-lg border-2 border-warm-300 hover:border-warm-400 transition-all shadow-sm hover:shadow-md"
+            className="px-8 py-4 bg-white dark:bg-warm-800 text-warm-800 dark:text-warm-100 font-semibold rounded-lg border-2 border-warm-300 dark:border-warm-600 hover:border-warm-400 dark:hover:border-warm-500 transition-all shadow-sm hover:shadow-md"
           >
             View Our Breeds
           </motion.button>
@@ -274,7 +254,7 @@ export const HeroSection: React.FC = () => {
         <motion.div
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="text-warm-600 text-center"
+          className="text-warm-600 dark:text-warm-300 text-center"
         >
           <FaChevronDown className="w-6 h-6 mx-auto opacity-70" />
         </motion.div>

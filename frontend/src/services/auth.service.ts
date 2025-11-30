@@ -1,16 +1,18 @@
 import { apolloClient } from './graphql';
-import { REGISTER, LOGIN } from '../graphql/mutations';
+import { REGISTER, LOGIN, GOOGLE_LOGIN } from '../graphql/mutations';
 import { GET_ME } from '../graphql/queries';
 
 export interface RegisterRequest {
   email: string;
   password: string;
   name: string;
+  turnstileToken?: string;
 }
 
 export interface LoginRequest {
   email: string;
   password: string;
+  turnstileToken?: string;
 }
 
 export interface AuthResponse {
@@ -38,6 +40,14 @@ export const authService = {
       variables: { input: data },
     });
     return response.data.login;
+  },
+
+  googleLogin: async (idToken: string): Promise<AuthResponse> => {
+    const response = await apolloClient.mutate({
+      mutation: GOOGLE_LOGIN,
+      variables: { input: { idToken } },
+    });
+    return response.data.googleLogin;
   },
 
   getMe: async () => {

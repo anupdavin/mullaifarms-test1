@@ -30,54 +30,54 @@ CREATE INDEX IF NOT EXISTS idx_reviews_puppy ON reviews(puppy_id);
 CREATE INDEX IF NOT EXISTS idx_reviews_rating ON reviews(rating);
 CREATE INDEX IF NOT EXISTS idx_reviews_verified ON reviews(verified);
 
--- Insert sample reviews
+-- Insert sample reviews with South Indian names
 INSERT INTO reviews (puppy_id, customer_name, customer_email, rating, comment, verified) 
 SELECT 
     (SELECT id FROM puppies LIMIT 1),
-    'M. Whittaker',
-    'm.whittaker@example.com',
+    'Priya Lakshmi',
+    'priya.lakshmi@example.com',
     5,
     'We were impressed by the little details that helped secure our decision to adopt Luna. The environment was clean and the puppies were happy and well trained. Staff were knowledgeable, friendly and attentive. It was a smooth and easy transaction.',
     true
-WHERE NOT EXISTS (SELECT 1 FROM reviews WHERE customer_name = 'M. Whittaker');
+WHERE NOT EXISTS (SELECT 1 FROM reviews WHERE customer_name = 'Priya Lakshmi');
 
 INSERT INTO reviews (puppy_id, customer_name, customer_email, rating, comment, verified) 
 SELECT 
     (SELECT id FROM puppies LIMIT 1 OFFSET 1),
-    'Darren',
-    'darren@example.com',
+    'Arjun Reddy',
+    'arjun.reddy@example.com',
     5,
     'The shop owners are incredibly helpful and genuinely care about the well-being of each dog. They took the time to answer all my questions and provided valuable insights to help me find the perfect furry companion.',
     true
-WHERE NOT EXISTS (SELECT 1 FROM reviews WHERE customer_name = 'Darren');
+WHERE NOT EXISTS (SELECT 1 FROM reviews WHERE customer_name = 'Arjun Reddy');
 
 INSERT INTO reviews (puppy_id, customer_name, customer_email, rating, comment, verified) 
 SELECT 
     (SELECT id FROM puppies LIMIT 1 OFFSET 2),
-    'Roy Koh',
-    'roy.koh@example.com',
+    'Karthik Iyer',
+    'karthik.iyer@example.com',
     5,
     'Friendly dogs - and their human handlers too. Incredibly knowledgeable, patient and always ready to help. Need advice? They''re just a message away. That''s how we ended up bringing one home with us!',
     true
-WHERE NOT EXISTS (SELECT 1 FROM reviews WHERE customer_name = 'Roy Koh');
+WHERE NOT EXISTS (SELECT 1 FROM reviews WHERE customer_name = 'Karthik Iyer');
 
 INSERT INTO reviews (puppy_id, customer_name, customer_email, rating, comment, verified) 
 SELECT 
     (SELECT id FROM puppies LIMIT 1 OFFSET 3),
-    'Charmaine Koh',
-    'charmaine.koh@example.com',
+    'Meera Nair',
+    'meera.nair@example.com',
     5,
     'Had been looking for a cream dachshund for months until coming across MullaiFarm. Made a last minute appointment for viewing and brought home my furbaby in 2 hours! The staffs were very knowledgeable on the breeds and behaviour of the dogs.',
     true
-WHERE NOT EXISTS (SELECT 1 FROM reviews WHERE customer_name = 'Charmaine Koh');
+WHERE NOT EXISTS (SELECT 1 FROM reviews WHERE customer_name = 'Meera Nair');
 
 INSERT INTO reviews (puppy_id, customer_name, customer_email, rating, comment, verified) 
 SELECT 
     (SELECT id FROM puppies LIMIT 1 OFFSET 4),
-    'PingTing Ong',
-    'pingting.ong@example.com',
+    'Suresh Menon',
+    'suresh.menon@example.com',
     5,
     'We got our ideal Coton De Tulear at MullaiFarm. The staff were welcoming and accommodating. The experience in getting our puppy was smooth and the staff are knowledgeable as they shared with us tips and advice in caring for the puppy.',
     true
-WHERE NOT EXISTS (SELECT 1 FROM reviews WHERE customer_name = 'PingTing Ong');
+WHERE NOT EXISTS (SELECT 1 FROM reviews WHERE customer_name = 'Suresh Menon');
 

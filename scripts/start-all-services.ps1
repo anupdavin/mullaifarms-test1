@@ -38,7 +38,8 @@ if (Test-Port 8080) {
 } else {
     Write-Host "⚠️ Backend not running on port 8080" -ForegroundColor Yellow
     Write-Host "Starting backend..." -ForegroundColor Cyan
-    Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$projectRoot\backend'; `$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21.0.4'; `$env:PATH = \"`$env:JAVA_HOME\bin;`$env:PATH\"; mvn spring-boot:run" -WindowStyle Normal
+    $backendCommand = "cd '$projectRoot\backend'; `$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21.0.4'; `$env:PATH = `"`$env:JAVA_HOME\\bin;`$env:PATH`"; mvn spring-boot:run"
+    Start-Process powershell -ArgumentList "-NoExit", "-Command", $backendCommand -WindowStyle Normal
     Start-Sleep -Seconds 5
 }
 

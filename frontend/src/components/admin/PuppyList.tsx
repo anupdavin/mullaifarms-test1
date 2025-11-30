@@ -4,6 +4,9 @@ import { GET_PUPPIES } from '../../graphql/queries';
 import { DELETE_PUPPY } from '../../graphql/mutations';
 import { PuppyForm } from './PuppyForm';
 import { Puppy } from '../../services/puppy.service';
+import { getErrorMessage } from '../../utils/errorHandler';
+import { PuppyListSkeleton } from '../common/LoadingSkeleton';
+import { EmptyState } from '../common/EmptyState';
 
 export const PuppyList: React.FC = () => {
   const [editingPuppy, setEditingPuppy] = useState<Puppy | null>(null);
@@ -20,8 +23,8 @@ export const PuppyList: React.FC = () => {
     }
     try {
       await deletePuppy({ variables: { id } });
-    } catch (error: any) {
-      alert(error.message || 'Failed to delete puppy');
+    } catch (error) {
+      alert(getErrorMessage(error));
     }
   };
 
@@ -35,11 +38,7 @@ export const PuppyList: React.FC = () => {
     setEditingPuppy(null);
   };
 
-  if (loading) {
-    return <div className="text-center py-12">Loading puppies...</div>;
-  }
-
-  const puppies = data?.puppies || [];
+  const puppies = (data?.puppies || []) as Puppy[];
 
   return (
     <div>
@@ -48,6 +47,7 @@ export const PuppyList: React.FC = () => {
         <button
           onClick={() => setShowForm(true)}
           className="bg-primary text-white px-4 py-2 rounded-lg hover:bg-opacity-90"
+          aria-label="Add new puppy"
         >
           + Add New Puppy
         </button>
@@ -64,13 +64,21 @@ export const PuppyList: React.FC = () => {
         />
       )}
 
-      {puppies.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-lg">
-          <p className="text-gray-600">No puppies yet. Add your first puppy!</p>
-        </div>
+      {loading ? (
+        <PuppyListSkeleton />
+      ) : puppies.length === 0 ? (
+        <EmptyState
+          icon="🐕"
+          title="No puppies yet"
+          message="Get started by adding your first puppy to the platform!"
+          action={{
+            label: 'Add First Puppy',
+            onClick: () => setShowForm(true)
+          }}
+        />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {puppies.map((puppy: Puppy) => (
+          {puppies.map((puppy) => (
             <div key={puppy.id} className="bg-white rounded-lg shadow-md overflow-hidden">
               {puppy.imageUrl ? (
                 <img src={puppy.imageUrl} alt={puppy.name} className="w-full h-48 object-cover" />
@@ -84,7 +92,7 @@ export const PuppyList: React.FC = () => {
                 <p className="text-gray-600">{puppy.breed} • {puppy.age} months</p>
                 <p className="text-gray-700 mt-2 text-sm">{puppy.description}</p>
                 <div className="mt-4 flex justify-between items-center">
-                  <span className="text-2xl font-bold text-primary">${puppy.price}</span>
+                  <span className="text-2xl font-bold text-primary">${puppy.price?.toLocaleString() || puppy.price}</span>
                   <span className={`px-3 py-1 rounded-full text-sm ${
                     puppy.available ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
                   }`}>

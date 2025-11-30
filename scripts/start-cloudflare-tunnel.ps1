@@ -1,12 +1,20 @@
 # Start Cloudflare Tunnel for MullaiFarm
 # Make sure frontend and backend are running first!
 
-$cloudflared = "$env:LOCALAPPDATA\cloudflared\cloudflared.exe"
+$ErrorActionPreference = "Stop"
 
+# Check for cloudflared in multiple locations
+$cloudflared = ".\cloudflared.exe"
 if (-not (Test-Path $cloudflared)) {
-    Write-Host "❌ cloudflared not found!" -ForegroundColor Red
-    Write-Host "Please install it first. See scripts/cloudflare-tunnel-setup.md" -ForegroundColor Yellow
-    exit 1
+    $cloudflared = "$env:LOCALAPPDATA\cloudflared\cloudflared.exe"
+    if (-not (Test-Path $cloudflared)) {
+        $cloudflared = "C:\Program Files\Cloudflare\cloudflared.exe"
+        if (-not (Test-Path $cloudflared)) {
+            Write-Host "❌ cloudflared not found!" -ForegroundColor Red
+            Write-Host "Please install it first. See scripts/cloudflare-tunnel-setup.md" -ForegroundColor Yellow
+            exit 1
+        }
+    }
 }
 
 Write-Host "`n🌐 Starting Cloudflare Tunnel for MullaiFarm" -ForegroundColor Green
@@ -31,11 +39,27 @@ try {
     Write-Host "   Start it with: cd backend && mvn spring-boot:run" -ForegroundColor Yellow
 }
 
+# Stop any existing tunnel processes
+$existingTunnels = Get-Process -Name cloudflared -ErrorAction SilentlyContinue
+if ($existingTunnels) {
+    Write-Host "`n⚠️  Stopping existing tunnel processes..." -ForegroundColor Yellow
+    Stop-Process -Name cloudflared -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Seconds 2
+}
+
 Write-Host "`nStarting Cloudflare Tunnel..." -ForegroundColor Cyan
 Write-Host "Tunnel: mullaifarm-tunnel" -ForegroundColor White
 Write-Host "Domain: mullaifarms.com" -ForegroundColor White
+Write-Host "Frontend: http://localhost:3000" -ForegroundColor White
+Write-Host "Backend: http://localhost:8080" -ForegroundColor White
 Write-Host "`nPress Ctrl+C to stop the tunnel`n" -ForegroundColor Yellow
 
-# Start tunnel
-& $cloudflared tunnel run mullaifarm-tunnel
+# Start tunnel with logging
+$logFile = Join-Path $PSScriptRoot "..\tunnel.log"
+try {
+    & $cloudflared tunnel run mullaifarm-tunnel 2>&1 | Tee-Object -FilePath $logFile -Append
+} catch {
+    Write-Host "`n❌ Tunnel failed to start: $_" -ForegroundColor Red
+    exit 1
+}
 

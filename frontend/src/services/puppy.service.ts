@@ -13,6 +13,7 @@ export interface Puppy {
   videoUrl?: string;
   backgroundImageUrl?: string;
   available: boolean;
+  videoAvailable: boolean;
 }
 
 export interface CreatePuppyRequest {

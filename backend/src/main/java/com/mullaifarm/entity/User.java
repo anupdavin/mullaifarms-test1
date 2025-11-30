@@ -18,9 +18,21 @@ public class User extends BaseAuditEntity {
     @Column(unique = true)
     private String email;
     
-    private String password;
+    private String password; // Nullable for OAuth users
+    
     private String name;
     
     private String role = "USER";
+    
+    // OAuth fields
+    private String provider; // e.g., "GOOGLE", "FACEBOOK"
+    private String providerId; // OAuth provider's user ID
+    
+    // Password reset fields
+    @Column(name = "password_reset_token")
+    private String passwordResetToken;
+    
+    @Column(name = "password_reset_token_expiry")
+    private java.time.LocalDateTime passwordResetTokenExpiry;
 }
 

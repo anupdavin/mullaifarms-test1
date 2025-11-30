@@ -3,6 +3,7 @@ import { useQuery } from '@apollo/client';
 import { useAuthStore } from '../../store/authStore';
 import { PuppyList } from '../../components/admin/PuppyList';
 import { InquiryList } from '../../components/admin/InquiryList';
+import { ChatbotToggle } from '../../components/admin/ChatbotToggle';
 import { GET_PUPPIES, GET_INQUIRIES } from '../../graphql/queries';
 
 export const DashboardPage: React.FC = () => {
@@ -39,6 +40,11 @@ export const DashboardPage: React.FC = () => {
             <h3 className="font-semibold text-gray-800 mb-2">Welcome</h3>
             <p className="text-lg font-semibold text-gray-600">{user?.name}</p>
           </div>
+        </div>
+
+        {/* Chatbot Toggle - Admin Only */}
+        <div className="mb-6">
+          <ChatbotToggle />
         </div>
 
         {/* Tabs */}

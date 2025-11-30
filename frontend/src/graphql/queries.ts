@@ -22,6 +22,7 @@ export const GET_PUPPIES = gql`
       videoUrl
       backgroundImageUrl
       available
+      videoAvailable
     }
   }
 `;
@@ -39,6 +40,7 @@ export const GET_PUPPY = gql`
       videoUrl
       backgroundImageUrl
       available
+      videoAvailable
     }
   }
 `;
@@ -114,6 +116,14 @@ export const GET_INQUIRY = gql`
       status
       createdAt
       whatsappUrl
+    }
+  }
+`;
+
+export const GET_CHATBOT_STATUS = gql`
+  query GetChatbotStatus {
+    chatbotStatus {
+      enabled
     }
   }
 `;

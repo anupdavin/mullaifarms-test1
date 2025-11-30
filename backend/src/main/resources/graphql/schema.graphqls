@@ -7,12 +7,25 @@ type Query {
     inquiry(id: ID!): Inquiry
     reviews: [Review!]!
     reviewsByPuppy(puppyId: ID!): [Review!]!
+    chatbotStatus: ChatbotStatus!
+    
+    # Analytics
+    puppyViewCount(puppyId: ID!): Long!
+    puppyConversionMetrics(puppyId: ID!): ConversionMetrics!
+    popularPuppies(days: Int): [PopularPuppy!]!
+    overallAnalytics(days: Int): AnalyticsOverview!
+    
+    # Bookings
+    puppyBookings(puppyId: ID!): [Booking!]!
+    myBookings: [Booking!]!
 }
+
 
 type Mutation {
     # Auth
     register(input: RegisterInput!): AuthResponse!
     login(input: LoginInput!): AuthResponse!
+    googleLogin(input: GoogleLoginInput!): AuthResponse!
     
     # Puppy Management
     createPuppy(input: PuppyInput!): Puppy!
@@ -21,12 +34,18 @@ type Mutation {
     
     # Chatbot
     chat(message: String!): ChatResponse!
+    toggleChatbot(enabled: Boolean!): ChatbotStatus!
     
     # Inquiry
     createInquiry(input: InquiryInput!): Inquiry!
     
     # Review
     createReview(input: ReviewInput!): Review!
+    
+    # Bookings
+    createBooking(input: BookingInput!): Booking!
+    confirmBooking(id: ID!, paymentId: String!): Booking!
+    cancelBooking(id: ID!, reason: String!): Booking!
 }
 
 type HealthResponse {
@@ -62,12 +81,32 @@ type Puppy {
     videoUrl: String
     backgroundImageUrl: String
     available: Boolean!
+    videoAvailable: Boolean!
     createdAt: String
     updatedAt: String
     createdBy: String
     updatedBy: String
     version: Int
+    media: [PuppyMedia!]!
 }
+
+type PuppyMedia {
+    id: ID!
+    mediaType: MediaType!
+    url: String!
+    displayOrder: Int!
+    isPrimary: Boolean!
+    fileSize: Long
+    mimeType: String
+    createdAt: String
+}
+
+enum MediaType {
+    IMAGE
+    VIDEO
+}
+
+scalar Long
 
 type Inquiry {
     id: ID!
@@ -89,15 +128,27 @@ type ChatResponse {
     response: String!
 }
 
+type ChatbotStatus {
+    enabled: Boolean!
+    mode: String!
+    model: String
+}
+
 input RegisterInput {
     email: String!
     password: String!
     name: String!
+    turnstileToken: String
 }
 
 input LoginInput {
     email: String!
     password: String!
+    turnstileToken: String
+}
+
+input GoogleLoginInput {
+    idToken: String!
 }
 
 input PuppyInput {
@@ -140,4 +191,62 @@ input InquiryInput {
     email: String!
     phone: String
     message: String!
+}
+
+# Booking Types
+type Booking {
+    id: ID!
+    puppyId: ID!
+    customerName: String!
+    customerEmail: String!
+    customerPhone: String!
+    bookingAmount: Float!
+    status: String!
+    paymentId: String
+    paymentStatus: String
+    expiresAt: String!
+    notes: String
+    confirmedAt: String
+    cancelledAt: String
+    cancellationReason: String
+    createdAt: String!
+    updatedAt: String
+}
+
+input BookingInput {
+    puppyId: ID!
+    customerName: String!
+    customerEmail: String!
+    customerPhone: String!
+    notes: String
+}
+
+# Analytics Types
+type ConversionMetrics {
+    views: Long!
+    inquiries: Long!
+    videoPlays: Long!
+    wishlistAdds: Long!
+    conversionRate: Float!
+    videoEngagementRate: Float!
+}
+
+type PopularPuppy {
+    puppyId: ID!
+    views: Long!
+}
+
+type AnalyticsOverview {
+    period: String!
+    since: String!
+    events: EventCounts!
+    conversionRate: Float!
+}
+
+type EventCounts {
+    VIEW: Long
+    INQUIRY: Long
+    VIDEO_PLAY: Long
+    WISHLIST_ADD: Long
+    SHARE: Long
 }
